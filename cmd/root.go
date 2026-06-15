@@ -15,7 +15,6 @@ snapshots selected project folders to S3-compatible storage.
 It respects .gitignore, stores backup metadata locally in SQLite,
 runs as a background service, and keeps only the latest snapshots
 based on your retention rules.`,
-	Version: version,
 }
 
 func Execute() {
@@ -26,6 +25,7 @@ func Execute() {
 }
 
 func init() {
+	rootCmd.Version = resolveVersion()
 	rootCmd.AddCommand(initCmd)
 	rootCmd.AddCommand(s3Cmd)
 	rootCmd.AddCommand(projectCmd)
