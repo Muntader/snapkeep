@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          go build -ldflags "-X github.com/Muntader/snapkeep/cmd.version=${VERSION}" -o snapkeep .
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: snapkeep
+          generate_release_notes: true
